@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171512"><meta name="description" content="A data-driven exploration of cinematic dialogue across film genres.">
+<title>THE LANGUAGE OF GENRES — Cinematic Dialogue Archive</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap');
+:root{--ink:#211d19;--paper:#f0ece3;--paper2:#e7e0d4;--muted:#81796e;--wine:#762f3c;--wine2:#9a4c58;--line:#cfc6b8;--white:#faf8f2;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--serif:'Playfair Display',Georgia,serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.topbar{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;position:sticky;top:0;background:rgba(240,236,227,.94);backdrop-filter:blur(12px);z-index:10}.brand{font:500 12px var(--mono);letter-spacing:.13em}.nav{display:flex;gap:25px;font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em}.nav a{color:var(--muted)}.nav a:hover{color:var(--wine)}.lang{border:1px solid var(--line);background:transparent;padding:7px 11px;font:11px var(--mono);cursor:pointer}.hero{background:var(--ink);color:var(--paper);padding:clamp(65px,10vw,145px) 8vw 70px;position:relative;overflow:hidden}.hero:after{content:'GENRE / VOICE / FORM';position:absolute;right:-20px;bottom:15px;font:clamp(35px,8vw,110px) var(--serif);color:rgba(240,236,227,.045);white-space:nowrap}.eyebrow,.kicker{font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--wine2)}.hero .eyebrow{color:#c58d91}.hero h1{font:600 clamp(44px,7.8vw,104px)/.98 var(--serif);letter-spacing:-.045em;max-width:950px;margin:25px 0}.hero h1 em{color:#bd858b;font-weight:500}.hero-sub{font:clamp(16px,2vw,21px) var(--serif);color:#c9c0b4;max-width:560px}.hero-bottom{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-top:75px;position:relative;z-index:1}.hero-note{max-width:390px;color:#a9a094;font-size:12px}.hero-index{font:11px var(--mono);color:#c58d91}.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}.stat{padding:25px 5vw;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{display:block;font:36px var(--serif);color:var(--wine)}.stat span{font:10px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}main{max-width:1320px;margin:auto;padding:0 5vw}.section{padding:95px 0;border-bottom:1px solid var(--line)}.section-head{display:grid;grid-template-columns:160px 1fr;gap:30px;margin-bottom:42px}.section-no{font:12px var(--mono);color:var(--wine)}h2{font:600 clamp(31px,4.6vw,52px)/1.05 var(--serif);letter-spacing:-.03em;margin:0 0 15px}.intro{max-width:650px;color:#6d655b;font-size:14px}.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel{background:var(--white);border:1px solid var(--line);padding:25px}.panel h3{font:500 20px var(--serif);margin:0 0 5px}.panel p{font-size:11px;color:var(--muted);margin:0 0 22px}.bars{display:flex;flex-direction:column;gap:12px}.bar-row{display:grid;grid-template-columns:90px 1fr 48px;align-items:center;gap:10px;font-size:11px}.bar-label{text-transform:capitalize;color:#554d45}.bar-track{height:9px;background:#e8e1d7;overflow:hidden}.bar-fill{height:100%;background:var(--wine)}.bar-value{text-align:right;font:10px var(--mono);color:var(--muted)}.vocab-controls,.compare-controls,.archive-controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.control{border:1px solid var(--line);background:var(--white);padding:10px 12px;color:var(--ink);min-width:160px}.btn{background:var(--wine);color:white;border:1px solid var(--wine);padding:10px 16px;cursor:pointer;font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase}.btn:hover{background:#57212c}.word-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.word{background:var(--white);border:1px solid var(--line);padding:14px}.word b{display:block;font:19px var(--serif);text-transform:lowercase}.word small{font:10px var(--mono);color:var(--muted)}.compare-result{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}.compare-card{background:var(--white);border:1px solid var(--line);padding:20px}.compare-card h4{font:22px var(--serif);text-transform:capitalize;margin:0 0 14px}.compare-metric{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:12px}.compare-metric strong{font:13px var(--mono);color:var(--wine)}.archive-top{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}.archive-count{font:12px var(--mono);color:var(--muted)}.archive-controls input{flex:1;min-width:220px}.archive-controls select{min-width:160px}.movie-list{display:flex;flex-direction:column;gap:8px}.movie{border:1px solid var(--line);background:var(--white)}.movie summary{list-style:none;cursor:pointer;padding:18px 20px;display:grid;grid-template-columns:1fr auto 25px;align-items:center;gap:18px}.movie summary::-webkit-details-marker{display:none}.movie summary:hover{background:#f8f4ec}.movie-title{font:21px var(--serif);text-transform:capitalize}.movie-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}.tag{font:9px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--wine);border:1px solid #d9c2c3;padding:3px 6px}.movie-year{font:11px var(--mono);color:var(--muted)}.plus{font:22px var(--mono);color:var(--wine);transition:.2s}.movie[open] .plus{transform:rotate(45deg)}.movie-detail{border-top:1px solid var(--line);padding:20px;background:#f7f3eb}.detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.detail-stat{padding:14px;background:var(--paper);border:1px solid var(--line)}.detail-stat strong{display:block;font:25px var(--serif);color:var(--wine)}.detail-stat span{font:9px var(--mono);text-transform:uppercase;color:var(--muted)}.detail-foot{font-size:11px;color:var(--muted);margin-top:13px}.pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin:25px 0}.pagination button{border:1px solid var(--line);background:var(--white);padding:8px 13px;cursor:pointer}.pagination button:disabled{opacity:.35;cursor:not-allowed}.method{background:var(--ink);color:var(--paper);padding:55px 8vw;margin-top:50px}.method h2{font-size:34px}.method p,.method li{font-size:12px;color:#b9b0a5;max-width:850px}.method strong{color:#e4c4c5}.footer{padding:35px 5vw;display:flex;justify-content:space-between;gap:20px;font:10px var(--mono);color:var(--muted)}.loading,.error{padding:50px;text-align:center;color:var(--muted)}.hidden{display:none!important}
+body.fa{direction:rtl;font-family:'Vazirmatn',Tahoma,sans-serif;font-size:16px}body.fa .hero,body.fa .section,body.fa .panel,body.fa .method{text-align:right}body.fa .intro{font-size:16px;line-height:1.9}body.fa .panel p,body.fa .hero-note,body.fa .method p,body.fa .method li{font-size:14px;line-height:1.9}body.fa .movie-title{font-family:'Vazirmatn',Tahoma,sans-serif;font-size:19px}body.fa .detail-stat span{font-size:11px}body.fa .stat span{font:12px 'Vazirmatn',Tahoma,sans-serif;letter-spacing:0;text-transform:none}body.fa .section-no,body.fa .kicker{font-family:'Vazirmatn',Tahoma,sans-serif;letter-spacing:0}body.fa .bar-row{font-size:13px}body.fa .tag{font:11px 'Vazirmatn',Tahoma,sans-serif;letter-spacing:0}body.fa .word b{font-family:'Vazirmatn',Tahoma,sans-serif;font-size:18px}body.fa .nav,body.fa .brand,body.fa .eyebrow,body.fa .kicker,body.fa .section-no,body.fa .stat span,body.fa .tag,body.fa .bar-value,body.fa .movie-year,body.fa .detail-stat span,body.fa .footer{direction:ltr}body.fa .section-head{grid-template-columns:100px 1fr}body.fa input,body.fa select{font-family:'Vazirmatn',Tahoma,sans-serif;font-size:14px}body.fa .archive-controls select{min-width:170px}body.fa .bar-row{grid-template-columns:90px 1fr 48px}body.fa .bar-value{text-align:left}
+@media(max-width:760px){.nav{display:none}.hero{padding:75px 7vw 55px}.hero-bottom{margin-top:45px;display:block}.hero-index{margin-top:20px}.stats{grid-template-columns:1fr 1fr}.stat{padding:18px 7vw;border-bottom:1px solid var(--line)}.stat:nth-child(2){border-right:0}.stat:nth-child(3){border-bottom:0}.stat:nth-child(4){border:0}.section{padding:65px 0}.section-head{grid-template-columns:1fr;gap:10px}.chart-grid{grid-template-columns:1fr}.word-list{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr 1fr}.movie summary{grid-template-columns:1fr auto;gap:8px}.movie-year{grid-column:1}.plus{grid-column:2;grid-row:1}.compare-result{grid-template-columns:1fr}.footer{flex-direction:column}.panel{padding:18px}}
+.word-note{grid-column:1/-1;background:#eee7dc;border-right:3px solid var(--wine);padding:14px 16px;color:#62584f;font-size:14px;line-height:1.9;margin-top:8px}body.fa .word-note{font-size:15px}.hero-note{font-size:14px}.intro{font-size:15px}.panel p{font-size:13px}.bar-row{font-size:12px}.movie-title{font-size:22px}.detail-stat span{font-size:10px}</style></head>
+<body>
+<header class="topbar"><a class="brand" href="#home">TLG / CINEMATIC ARCHIVE</a><nav class="nav"><a href="#analysis" data-en="Analysis" data-fa="تحلیل">Analysis</a><a href="#patterns" data-en="Language" data-fa="زبان">Language</a><a href="#archive" data-en="Film archive" data-fa="آرشیو فیلم">Film archive</a><a href="#method" data-en="Method" data-fa="روش">Method</a></nav><button class="lang" id="langToggle">FA / EN</button></header>
+<section class="hero" id="home"><div class="eyebrow" data-en="A corpus-based film research project" data-fa="پژوهشی داده‌محور درباره‌ی سینما">A corpus-based film research project</div><h1>THE LANGUAGE<br>OF <em>GENRES</em></h1><p class="hero-sub" data-en="A Data-Driven Exploration of Cinematic Dialogue" data-fa="کاوشی داده‌محور در دیالوگ‌های سینمایی">A Data-Driven Exploration of Cinematic Dialogue</p><div class="hero-bottom"><p class="hero-note" data-en="Do different film genres speak differently? This archive explores patterns in dialogue length, questions and distinctive vocabulary across a collection of movie scripts." data-fa="آیا ژانرهای مختلف سینما به شیوه‌های متفاوتی حرف می‌زنند؟ این آرشیو الگوهایی در طول دیالوگ، پرسش‌ها و واژگان شاخص فیلم‌ها را بررسی می‌کند.">Do different film genres speak differently? This archive explores patterns in dialogue length, questions and distinctive vocabulary across a collection of movie scripts.</p><div class="hero-index">RESEARCH FILE № 001<br>THE CORNELL MOVIE-DIALOGS CORPUS</div></div></section>
+<div class="stats" id="stats"><div class="stat"><strong id="statMovies">—</strong><span data-en="Films in archive" data-fa="فیلم در آرشیو">Films in archive</span></div><div class="stat"><strong id="statLines">—</strong><span data-en="Dialogue lines" data-fa="خط دیالوگ">Dialogue lines</span></div><div class="stat"><strong id="statChars">—</strong><span data-en="Characters" data-fa="شخصیت">Characters</span></div><div class="stat"><strong id="statGenres">—</strong><span data-en="Genre labels" data-fa="برچسب ژانر">Genre labels</span></div></div>
+<main><section class="section" id="analysis"><div class="section-head"><div class="section-no">01 / ANALYSIS</div><div><div class="kicker" data-en="Genre comparison" data-fa="مقایسه ژانرها">Genre comparison</div><h2 data-en="How genres speak" data-fa="ژانرها چگونه حرف می‌زنند؟">How genres speak</h2><p class="intro" data-en="Each film is measured first, then films are averaged within each genre. A film with more dialogue does not automatically outweigh a smaller one. Since films can have multiple genre labels, the same film may appear in more than one group." data-fa="ابتدا شاخص‌ها برای هر فیلم محاسبه شده‌اند و سپس میانگین فیلم‌های هر ژانر به دست آمده است. بنابراین فیلم‌های پر دیالوگ به‌تنهایی وزن بیشتری نمی‌گیرند. هر فیلم می‌تواند چند برچسب ژانر داشته باشد.">Each film is measured first, then films are averaged within each genre. A film with more dialogue does not automatically outweigh a smaller one. Since films can have multiple genre labels, the same film may appear in more than one group.</p></div></div><div class="chart-grid"><div class="panel"><h3 data-en="Average dialogue length" data-fa="میانگین طول دیالوگ">Average dialogue length</h3><p data-en="Average words per dialogue line · top 10 genres by film count" data-fa="میانگین تعداد کلمات در هر خط دیالوگ · ۱۰ ژانر پرتعداد">Average words per dialogue line · top 10 genres by film count</p><div class="bars" id="lengthBars"></div></div><div class="panel"><h3 data-en="Question patterns" data-fa="الگوی جمله‌های پرسشی">Question patterns</h3><p data-en="Share of dialogue lines ending with a question mark · top 10 genres" data-fa="سهم دیالوگ‌هایی که با علامت سؤال پایان می‌یابند · ۱۰ ژانر پرتعداد">Share of dialogue lines ending with a question mark · top 10 genres</p><div class="bars" id="questionBars"></div></div></div></section>
+<section class="section" id="patterns"><div class="section-head"><div class="section-no">02 / LANGUAGE</div><div><div class="kicker" data-en="Words that stand out" data-fa="واژه‌هایی که بیشتر به چشم می‌آیند">Genre vocabulary</div><h2 data-en="Distinctive words by genre" data-fa="واژه‌های شاخص هر ژانر">Distinctive words by genre</h2><p class="intro" data-en="Words shown here occur relatively more often in films tagged with the selected genre than in the rest of this corpus." data-fa="این‌ها واژه‌هایی هستند که در فیلم‌های دارای این برچسب ژانری، نسبت به دیگر فیلم‌های همین مجموعه پرتکرارترند. این نتیجه فقط الگوی همین مجموعه‌داده را نشان می‌دهد و تعریف قطعی زبان آن ژانر نیست.">Words shown here occur relatively more often in films tagged with the selected genre than in the rest of this corpus.</p><div class="vocab-controls"><select class="control" id="vocabGenre"></select></div><div class="word-list" id="wordList"></div></div></div></section>
+<section class="section" id="compare"><div class="section-head"><div class="section-no">03 / SIDE BY SIDE</div><div><div class="kicker" data-en="A closer look" data-fa="نگاه نزدیک‌تر">A closer look</div><h2 data-en="Put two genres in dialogue" data-fa="گفت‌وگوی دو ژانر">Put two genres in dialogue</h2><p class="intro" data-en="Choose any two genre labels and compare their average dialogue length, question rate and archive size." data-fa="دو ژانر را انتخاب کن و میانگین طول دیالوگ، نرخ پرسش و تعداد فیلم‌هایشان را مقایسه کن.">Choose any two genre labels and compare their average dialogue length, question rate and archive size.</p><div class="compare-controls"><select class="control" id="genreA"></select><select class="control" id="genreB"></select></div><div class="compare-result" id="compareResult"></div></div></div></section>
+<section class="section" id="archive"><div class="archive-top"><div><div class="section-no">04 / MOVIE ARCHIVE</div><h2 data-en="The film collection" data-fa="مجموعه‌ی فیلم‌ها">The film collection</h2><p class="intro" data-en="Explore all films included in the dataset. Open any entry to see its dialogue statistics." data-fa="تمام فیلم‌های مجموعه را جست‌وجو کن. هر عنوان را باز کن تا آمار دیالوگ‌هایش را ببینی.">Explore all films included in the dataset. Open any entry to see its dialogue statistics.</p></div><div class="archive-count" id="archiveCount">617 FILMS</div></div><div class="archive-controls"><input class="control" id="searchInput" type="search" placeholder="Search film title…"><select class="control" id="genreFilter"><option value="">All genres</option></select><select class="control" id="yearFilter"><option value="">All years</option></select></div><div class="movie-list" id="movieList"><div class="loading">Loading film archive…</div></div><div class="pagination"><button id="prevPage">←</button><span class="archive-count" id="pageInfo"></span><button id="nextPage">→</button></div></section>
+</main><section class="method" id="method"><div class="kicker">05 / NOTES & METHOD</div><h2 data-en="Reading the data carefully" data-fa="داده‌ها را با دقت بخوانیم">Reading the data carefully</h2><p data-en="This project uses the Cornell Movie-Dialogs Corpus. Its dialogue lines are not complete film scripts and do not represent all cinema. Genre labels are multi-label: one film can belong to several genres." data-fa="این پروژه از مجموعه‌ی Cornell Movie-Dialogs Corpus استفاده می‌کند. دیالوگ‌های موجود، فیلمنامه‌ی کامل فیلم‌ها نیستند و نماینده‌ی تمام سینما محسوب نمی‌شوند. برچسب‌های ژانر چندگانه‌اند و یک فیلم می‌تواند به چند ژانر تعلق داشته باشد.">This project uses the Cornell Movie-Dialogs Corpus. Its dialogue lines are not complete film scripts and do not represent all cinema. Genre labels are multi-label: one film can belong to several genres.</p><ul><li data-en="Question rate is based on the presence of a question mark (?) at the end of a dialogue line; it is not semantic question detection." data-fa="نرخ پرسش بر اساس وجود علامت سؤال در پایان دیالوگ محاسبه شده است؛ این روش تشخیص معنایی پرسش نیست.">Question rate is based on the presence of a question mark (?) at the end of a dialogue line; it is not semantic question detection.</li><li data-en="Distinctive vocabulary is relative to the other genre-tagged films in this corpus, not a universal genre vocabulary." data-fa="واژگان شاخص در مقایسه با سایر فیلم‌های همین مجموعه سنجیده شده‌اند و واژگان قطعی و جهانی ژانر نیستند.">Distinctive vocabulary is relative to the other genre-tagged films in this corpus, not a universal genre vocabulary.</li><li data-en="Genre averages are calculated from film-level metrics, so each film contributes one value to each of its genre groups." data-fa="میانگین ژانرها از شاخص‌های محاسبه‌شده برای هر فیلم به دست آمده‌اند؛ هر فیلم در هر یک از ژانرهای خودش یک مقدار دارد.">Genre averages are calculated from film-level metrics, so each film contributes one value to each of its genre groups.</li></ul><p>DATA SOURCE: <a href="https://www.cs.cornell.edu/~cristian/Cornell_Movie-Dialogs_Corpus.html" target="_blank" rel="noopener"><strong>CORNELL MOVIE-DIALOGS CORPUS ↗</strong></a></p></section><footer class="footer"><span>THE LANGUAGE OF GENRES © 2026</span><span>A SMALL STUDY OF CINEMATIC DIALOGUE</span></footer>
+
+<script>
+let DATA=null, MOVIES=[], GENRES=[], VOCAB={}, page=1, pageSize=20, lang='en';
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString(lang==='fa'?'fa-IR':'en-US');
+const genreNames={
+ drama:'درام', thriller:'دلهره‌آور', action:'اکشن', comedy:'کمدی', crime:'جنایی',
+ romance:'عاشقانه', 'sci-fi':'علمی‌تخیلی', adventure:'ماجراجویی', mystery:'معمایی',
+ horror:'ترسناک', fantasy:'فانتزی', biography:'زندگی‌نامه‌ای', war:'جنگی',
+ history:'تاریخی', animation:'پویانمایی', family:'خانوادگی', music:'موسیقی',
+ western:'وسترن', musical:'موزیکال', sport:'ورزشی', short:'کوتاه',
+ 'film-noir':'نوآر', documentary:'مستند', adult:'بزرگسال'
+};
+const T={
+ en:{
+  allGenres:'All genres',allYears:'All years',search:'Search film title…',loading:'Loading film archive…',
+  noFilms:'No films match these filters.',page:'PAGE',of:'OF',films:'FILMS',
+  avgWords:'Average words per dialogue line',top10:'Top 10 genres by number of films',
+  questionShare:'Share of dialogue lines ending with a question mark',genre:'Genre',
+  filmsGroup:'Films in this group',avgLine:'Average words per line',questionRate:'Question rate',
+  avgSpeakers:'Average speaking characters per film',relative:'CORPUS-RELATIVE SCORE',
+  dialogueLines:'Dialogue lines',speakers:'Speaking characters',rating:'IMDb rating',votes:'Votes',
+  totalWords:'Total words',yearNA:'YEAR N/A',searchError:'Could not load the project data. Make sure data.json is in the same folder as index.html.',
+  notDialect:'Important: these are not dialects, accents or tones. They are words and names that occur relatively more often in the selected genre within this particular dataset.'
+ },
+ fa:{
+  allGenres:'همه‌ی ژانرها',allYears:'همه‌ی سال‌ها',search:'جست‌وجوی نام فیلم…',loading:'در حال بارگذاری آرشیو فیلم‌ها…',
+  noFilms:'فیلمی با این مشخصات پیدا نشد.',page:'صفحه',of:'از',films:'فیلم',
+  avgWords:'میانگین تعداد واژه در هر نوبت دیالوگ',top10:'۱۰ ژانر با بیشترین تعداد فیلم',
+  questionShare:'درصد دیالوگ‌هایی که با علامت سؤال تمام می‌شوند',genre:'ژانر',
+  filmsGroup:'تعداد فیلم‌ها در این گروه',avgLine:'میانگین واژه در هر دیالوگ',questionRate:'نرخ جمله‌های پرسشی',
+  avgSpeakers:'میانگین تعداد شخصیت‌های گوینده در هر فیلم',relative:'امتیازِ مقایسه‌ای در همین مجموعه',
+  dialogueLines:'تعداد نوبت‌های دیالوگ',speakers:'شخصیت‌های دارای دیالوگ',rating:'امتیاز IMDb',votes:'تعداد رأی‌ها',
+  totalWords:'مجموع واژه‌ها',yearNA:'سال نامشخص',searchError:'داده‌های پروژه بارگذاری نشد. مطمئن شو فایل data.json کنار index.html قرار دارد.',
+  notDialect:'توجه: این‌ها لهجه، گویش یا لحن نیستند؛ واژه‌ها و نام‌هایی هستند که در دیالوگ‌های فیلم‌های این ژانر، در مقایسه با بقیه‌ی همین مجموعه بیشتر دیده شده‌اند.'
+ }
+};
+const gname=g=>lang==='fa'?(genreNames[g]||g):title(g);
+const title=s=>(s||'').replace(/\b\w/g,c=>c.toUpperCase());
+function setLanguage(next){
+ lang=next;
+ document.body.classList.toggle('fa',lang==='fa');
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+ document.querySelectorAll('[data-en]').forEach(el=>{
+  const value=el.dataset[lang]; if(value!==undefined) el.textContent=value;
+ });
+ $('searchInput').placeholder=T[lang].search;
+ $('genreFilter').options[0].textContent=T[lang].allGenres;
+ $('yearFilter').options[0].textContent=T[lang].allYears;
+ $('langToggle').textContent=lang==='fa'?'فارسی / English':'FA / EN';
+ renderStats(); setupSelects(false); renderCharts(); renderWords(); renderCompare(); renderArchive();
+}
+async function init(){
+ try{
+  const r=await fetch('./data.json'); if(!r.ok)throw Error('Could not load data.json');
+  DATA=await r.json(); MOVIES=DATA.movies||[]; GENRES=DATA.genres||[]; VOCAB=DATA.genre_vocabulary||{};
+  renderStats(); setupSelects(true); renderCharts(); renderWords(); renderCompare(); renderArchive();
+  setLanguage('en');
+ }catch(e){
+  $('movieList').innerHTML='<div class="error">'+T[lang].searchError+'<br>'+escapeHTML(e.message)+'</div>';
+  console.error(e);
+ }
+}
+function renderStats(){
+ let c=DATA.counts||{};
+ $('statMovies').textContent=fmt(c.movies); $('statLines').textContent=fmt(c.dialogue_lines);
+ $('statChars').textContent=fmt(c.characters); $('statGenres').textContent=fmt(c.genres);
+}
+function setupSelects(addListeners=true){
+ const opts=GENRES.map(g=>`<option value="${g.genre}">${gname(g.genre)}</option>`).join('');
+ ['vocabGenre','genreA','genreB'].forEach(id=>{
+  const old=$(id).value; $(id).innerHTML=opts; if(old)$(id).value=old;
+ });
+ if(!$('genreA').value)$('genreA').value='drama';
+ if(!$('genreB').value)$('genreB').value='comedy';
+ const oldFilter=$('genreFilter').value;
+ $('genreFilter').innerHTML=`<option value="">${T[lang].allGenres}</option>`+opts;
+ $('genreFilter').value=oldFilter;
+ let years=[...new Set(MOVIES.map(m=>m.year).filter(y=>/^\d{4}$/.test(y)))].sort((a,b)=>b-a);
+ const oldYear=$('yearFilter').value;
+ $('yearFilter').innerHTML=`<option value="">${T[lang].allYears}</option>`+years.map(y=>`<option value="${y}">${y}</option>`).join('');
+ $('yearFilter').value=oldYear;
+ if(addListeners){
+  $('vocabGenre').addEventListener('change',renderWords);
+  ['genreA','genreB'].forEach(id=>$(id).addEventListener('change',renderCompare));
+  ['searchInput','genreFilter','yearFilter'].forEach(id=>$(id).addEventListener(id==='searchInput'?'input':'change',()=>{page=1;renderArchive()}));
+ }
+}
+function renderCharts(){
+ let top=[...GENRES].sort((a,b)=>b.film_count-a.film_count).slice(0,10);
+ $('lengthBars').innerHTML=top.map(g=>`<div class="bar-row"><span class="bar-label">${gname(g.genre)}</span><div class="bar-track"><div class="bar-fill" style="width:${g.avg_words_per_utterance/13*100}%"></div></div><span class="bar-value">${Number(g.avg_words_per_utterance).toFixed(2)}</span></div>`).join('');
+ $('questionBars').innerHTML=top.map(g=>`<div class="bar-row"><span class="bar-label">${gname(g.genre)}</span><div class="bar-track"><div class="bar-fill" style="width:${g.avg_question_rate_pct/40*100}%"></div></div><span class="bar-value">${Number(g.avg_question_rate_pct).toFixed(1)}%</span></div>`).join('');
+}
+function renderWords(){
+ let g=$('vocabGenre').value||'drama',words=VOCAB[g]||[];
+ $('wordList').innerHTML=words.slice(0,20).map(w=>`<div class="word"><b>${escapeHTML(w.word)}</b><small>${lang==='fa' ? escapeHTML(w.translation_fa||'') : ''}</small><small>${lang==='fa'?' | برجستگی نسبی':'Relative prominence'} · ${Number(w.score).toFixed(2)} · ${w.film_count} ${lang==='fa'?'فیلم':'films'}</small></div>`).join('')+
+ `<p class="word-note">${lang==='fa'?'عدد برجستگی نشان می‌دهد واژه در این ژانر نسبت به بقیه‌ی مجموعه چقدر رایج‌تر است؛ این عدد درصد نیست.':'The score indicates how much more common a word is in this genre than elsewhere in the corpus; it is not a percentage.'}</p>`;
+}
+
+function renderCompare(){
+ let a=GENRES.find(g=>g.genre===$('genreA').value)||GENRES[0],b=GENRES.find(g=>g.genre===$('genreB').value)||GENRES[1];
+ if(!a||!b)return;
+ let card=g=>`<div class="compare-card"><h4>${gname(g.genre)}</h4>
+ <div class="compare-metric"><span>${T[lang].filmsGroup}</span><strong>${fmt(g.film_count)}</strong></div>
+ <div class="compare-metric"><span>${T[lang].avgLine}</span><strong>${Number(g.avg_words_per_utterance).toFixed(2)}</strong></div>
+ <div class="compare-metric"><span>${T[lang].questionRate}</span><strong>${Number(g.avg_question_rate_pct).toFixed(2)}%</strong></div>
+ <div class="compare-metric"><span>${T[lang].avgSpeakers}</span><strong>${Number(g.avg_speakers_per_film).toFixed(1)}</strong></div></div>`;
+ $('compareResult').innerHTML=card(a)+card(b);
+}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderArchive(){
+ let q=$('searchInput').value.trim().toLowerCase(),genre=$('genreFilter').value,year=$('yearFilter').value;
+ let filtered=MOVIES.filter(m=>(!q||m.title.toLowerCase().includes(q))&&(!genre||(m.genres||[]).includes(genre))&&(!year||m.year===year)).sort((a,b)=>a.title.localeCompare(b.title));
+ let pages=Math.max(1,Math.ceil(filtered.length/pageSize)); if(page>pages)page=pages;
+ let slice=filtered.slice((page-1)*pageSize,page*pageSize);
+ $('archiveCount').textContent=lang==='fa'?`${fmt(filtered.length)} از ${fmt(MOVIES.length)} فیلم`:`${fmt(filtered.length)} / ${fmt(MOVIES.length)} FILMS`;
+ $('pageInfo').textContent=`${T[lang].page} ${fmt(page)} ${T[lang].of} ${fmt(pages)}`;
+ $('prevPage').disabled=page<=1; $('nextPage').disabled=page>=pages;
+ $('movieList').innerHTML=slice.length?slice.map(m=>`<details class="movie"><summary><div>
+ <div class="movie-title">${escapeHTML(m.title)}</div><div class="movie-meta">${(m.genres||[]).map(g=>`<span class="tag">${escapeHTML(gname(g))}</span>`).join('')}</div>
+ </div><span class="movie-year">${escapeHTML(m.year||T[lang].yearNA)}</span><span class="plus">+</span></summary>
+ <div class="movie-detail"><div class="detail-grid">
+ <div class="detail-stat"><strong>${fmt(m.utterances)}</strong><span>${T[lang].dialogueLines}</span></div>
+ <div class="detail-stat"><strong>${Number(m.avg_words_per_utterance||0).toFixed(2)}</strong><span>${T[lang].avgLine}</span></div>
+ <div class="detail-stat"><strong>${Number(m.question_rate_pct||0).toFixed(2)}%</strong><span>${T[lang].questionRate}</span></div>
+ <div class="detail-stat"><strong>${fmt(m.speaker_count)}</strong><span>${T[lang].speakers}</span></div></div>
+ <div class="detail-foot">${T[lang].rating}: ${m.rating||'—'} · ${T[lang].votes}: ${fmt(m.votes)} · ${T[lang].totalWords}: ${fmt(m.total_words)}</div></div></details>`).join(''):`<div class="loading">${T[lang].noFilms}</div>`;
+}
+$('prevPage').addEventListener('click',()=>{page--;renderArchive();$('archive').scrollIntoView({behavior:'smooth'})});
+$('nextPage').addEventListener('click',()=>{page++;renderArchive();$('archive').scrollIntoView({behavior:'smooth'})});
+$('langToggle').addEventListener('click',()=>setLanguage(lang==='en'?'fa':'en'));
+init();
+</script></body></html>
